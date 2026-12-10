@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hoods HQ</title>
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, friendly, made-by-kids sticker energy, but tidy enough to trust
+   IDEA: a sticker-covered stash box; every item is a sticker slapped onto the Hoods pile
+   PICTURE: the hooded mascot in the header, then the live stash of item stickers itself
+   COLOUR and TYPE: black and white first, thick black outlines, yellow and orange used sparingly; Lilita One + Nunito
+   LAYOUT: header band with logo and tabs, big Add button, sticker grid; chat as a second tab */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#111,#f4f4f4);--card:light-dark(#fff,#1d1d1d);--line:light-dark(#111,#f4f4f4);--hot:#FFC21A;--sky:#FF7A1A;--soft:light-dark(#f1f1f1,#262626);--mut:light-dark(#555,#b4b4b4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Lilita One",Impact,sans-serif;font-weight:400;letter-spacing:.5px}
+header{background:#111;color:#fff;border-bottom:4px solid var(--line);padding:14px max(4vw,14px) 0}
+.top{display:flex;align-items:center;gap:14px;max-width:1100px;margin:auto}
+.logo{width:68px;height:68px;flex:none;border:3px solid #fff;border-radius:18px;overflow:hidden}.logo img{width:100%;height:100%;display:block}
+h1{margin:0;font-size:clamp(34px,7vw,48px);line-height:1;color:#fff}
+.sub{margin:2px 0 0;font-weight:800;font-size:14px;color:#fff}
+.stats{color:#fff;margin-left:auto;text-align:right;font-weight:800;font-size:14px;line-height:1.2}
+.acct{margin-left:auto;display:flex;align-items:center;gap:8px;font:inherit;font-weight:800;color:#fff;background:#2a2a2a;border:2px solid #fff;border-radius:999px;padding:4px 14px 4px 4px;min-height:48px;cursor:pointer}
+.acct[aria-selected=true]{background:#FFC21A;color:#111;border-color:#FFC21A}
+.acct .av{border-color:#fff}
+nav{display:flex;gap:8px;max-width:1100px;margin:14px auto 0}
+nav button{font:inherit;font-weight:800;font-size:17px;border:3px solid #fff;border-bottom:0;border-radius:14px 14px 0 0;background:#2a2a2a;color:#fff;padding:8px 20px;min-height:46px;cursor:pointer}
+nav button{display:flex;align-items:center;gap:8px}nav svg{width:20px;height:20px;flex:none}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink);margin-bottom:-4px;padding-bottom:12px}
+.set{max-width:560px;display:flex;flex-direction:column;gap:18px}
+.card{border:3px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--card)}
+.card h2{margin:0 0 4px;font-size:24px}.card p{margin:4px 0 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row input{flex:1 1 180px;width:auto}
+.seg{display:flex;border:3px solid var(--line);border-radius:14px;overflow:hidden}
+.seg button{font:inherit;font-weight:800;flex:1;min-height:46px;border:0;border-inline-start:3px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.seg button:first-child{border:0}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:800;margin:0;min-height:46px;cursor:pointer}
+.sw input{width:26px;height:26px;min-height:0;accent-color:#FF7A1A;flex:none}
+.ok{color:var(--mut);font-weight:700;font-size:14px;min-height:1.4em;margin:6px 0 0}
+.btn.warn{border-color:#FF7A1A;box-shadow:3px 3px 0 #FF7A1A}
+main{max-width:1100px;margin:auto;padding:20px max(4vw,14px) 60px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.btn{font:inherit;font-weight:800;font-size:17px;border:3px solid var(--line);border-radius:14px;padding:10px 18px;min-height:48px;background:var(--card);color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--line)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.btn.go{background:var(--hot);color:#111;border-color:#111;box-shadow:3px 3px 0 #111;font-size:19px}
+.btn:disabled{opacity:.5}
+input,textarea{font:inherit;font-size:16px;width:100%;border:3px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);color:var(--ink);min-height:48px}
+textarea{min-height:84px;resize:vertical}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.search{flex:1 1 200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:18px}
+.item{background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:5px 5px 0 var(--line);overflow:hidden;display:flex;flex-direction:column}
+.item:nth-child(3n+1){rotate:-.6deg}.item:nth-child(3n+2){rotate:.5deg}
+.ph{aspect-ratio:4/3;background:var(--soft);display:grid;place-items:center;border-bottom:3px solid var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph svg{width:56px;opacity:.35}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.name{font-family:"Lilita One";font-size:22px;line-height:1.1;overflow-wrap:anywhere}
+.tag{align-self:flex-start;font-weight:800;font-size:15px;border:2px solid #111;border-radius:999px;padding:2px 10px;background:var(--sky);color:#111;white-space:nowrap}
+.tag.found{background:var(--hot)}
+.desc{margin:0;font-size:15px;overflow-wrap:anywhere}
+.who{margin-top:auto;font-size:13px;color:var(--mut);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.del{font:inherit;font-size:13px;font-weight:800;background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;min-height:32px}
+.empty{border:3px dashed var(--line);border-radius:18px;padding:40px 20px;text-align:center}
+.empty h2{margin:0 0 6px;font-size:28px}
+.note{padding:12px 14px;border:3px solid var(--line);border-radius:14px;background:var(--hot);color:#111;font-weight:700;margin-bottom:16px}
+/* dialog */
+.veil{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;z-index:9;padding:10px}
+.veil.on{display:flex}
+@media(min-width:601px){.veil{align-items:center}}
+.sheet{background:var(--bg);border:4px solid var(--line);border-radius:22px;width:min(520px,100%);max-height:94vh;overflow:auto;padding:20px}
+.sheet h2{margin:0 0 12px;font-size:30px}
+label{display:block;font-weight:800;margin:14px 0 6px}
+.opt{font-weight:600;color:var(--mut);font-size:14px}
+.pr{display:flex;gap:10px;align-items:stretch}
+.pr .money{position:relative;flex:1}
+.pr .money span{position:absolute;left:14px;top:50%;translate:0 -50%;font-weight:800}
+.pr .money input{padding-left:28px}
+.chip{font:inherit;font-weight:800;border:3px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:0 14px;min-height:48px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--hot);color:#111;border-color:#111}
+.pick{display:flex;gap:12px;align-items:center}
+.pick img{width:72px;height:72px;object-fit:cover;border-radius:12px;border:3px solid var(--line)}
+.err{color:#d12a00;font-weight:800;min-height:1.5em;margin:10px 0 0}
+.acts{display:flex;gap:10px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+/* chat */
+.chat{border:3px solid var(--line);border-radius:18px;box-shadow:5px 5px 0 var(--line);background:var(--card);display:flex;flex-direction:column;height:min(70vh,640px)}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.mr{display:flex;gap:8px;align-items:flex-end;align-self:flex-start;max-width:85%}.mr.me{align-self:flex-end;flex-direction:row-reverse}
+.av{flex:none;width:var(--s,36px);height:var(--s,36px);border-radius:50%;border:2px solid var(--line);overflow:hidden;display:grid;place-items:center;font-family:"Lilita One",sans-serif;font-size:calc(var(--s,36px)*.45);line-height:1}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.who span{display:flex;align-items:center;gap:6px}
+.me-card{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.filebtn{position:relative;overflow:hidden}.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
+.m{max-width:100%;background:var(--soft);border:2px solid var(--line);border-radius:16px 16px 16px 4px;padding:8px 12px}
+.m.me{background:var(--sky);color:#111;border-color:#111;border-radius:16px 16px 4px 16px}
+.m small{display:block;font-size:13px;font-weight:800;opacity:.75}
+.m p{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.send{display:flex;gap:10px;padding:12px;border-top:3px solid var(--line)}
+/* code lock */
+.lock{position:fixed;inset:0;z-index:20;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;padding:20px}
+.lock form{width:min(380px,100%);text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
+.lock img{width:110px;height:110px;border:3px solid #fff;border-radius:26px}
+.lock h2{margin:0;font-size:34px}.lock p{margin:0;color:#ccc}
+.lock input{text-align:center;font-size:24px;font-weight:800;letter-spacing:2px;background:#fff;color:#111;border-color:#fff}
+.lock .btn.go{width:100%}.lock .err{color:#FF7A1A;margin:0}
+.codes{width:100%;border-collapse:collapse;margin-top:4px}.codes td{padding:8px 4px;border-bottom:2px solid var(--soft);vertical-align:middle}
+.codes td:nth-child(2){font-family:ui-monospace,monospace;font-weight:800;font-size:17px;white-space:nowrap}
+.codes td:last-child{text-align:right;white-space:nowrap}
+.mini{font:inherit;font-size:14px;font-weight:800;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:6px 10px;min-height:40px;cursor:pointer;margin-left:4px}
+.pbtn{font:inherit;font-size:14px;font-weight:800;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:4px 10px;min-height:36px;cursor:pointer;margin-left:6px}
+.prow{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.pf{display:flex;gap:6px;align-items:center}.pf input{width:110px;min-height:40px;padding:6px 10px}
+.sell{font-weight:800;font-size:15px}.sell b{font-family:'Lilita One';font-weight:400;font-size:22px}
+.priced{font-size:13px;color:var(--mut)}
+.chip.need{min-height:48px}
+.bal{background:#111;color:#fff;border:3px solid var(--line);border-radius:18px;padding:20px;box-shadow:5px 5px 0 var(--hot)}
+.bal p{margin:0;font-weight:800}.bal b{display:block;font-family:'Lilita One';font-weight:400;font-size:clamp(44px,10vw,64px);line-height:1.05;color:var(--hot)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin:18px 0}
+.hist{list-style:none;margin:0;padding:0;border:3px solid var(--line);border-radius:18px;background:var(--card)}
+.hist li{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:2px solid var(--soft)}.hist li:last-child{border:0}
+.hist .t{flex:1}.hist .t small{display:block;color:var(--mut);font-size:13px}
+.amt{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}.amt.in{color:#1a8f3a}.amt.out{color:#d12a00}
+.item.sold{opacity:.6}.soldtag{align-self:flex-start;font-weight:800;font-size:14px;background:#111;color:#fff;border-radius:999px;padding:2px 10px}
+.sbtn{font:inherit;font-weight:800;font-size:15px;border:2px solid #111;border-radius:10px;background:var(--hot);color:#111;padding:6px 12px;min-height:40px;cursor:pointer;align-self:flex-start}
+.hi{margin:0 0 16px;font-size:clamp(30px,6vw,42px);line-height:1.05}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:18px}
+.goal{height:18px;border:3px solid #fff;border-radius:999px;margin-top:12px;overflow:hidden}.goal i{display:block;height:100%;background:var(--hot)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.kpi{border:3px solid var(--line);border-radius:16px;padding:12px;background:var(--card);text-align:center;font:inherit;color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--line)}
+.kpi b{display:block;font-family:'Lilita One';font-weight:400;font-size:clamp(26px,6vw,36px);line-height:1.1}.kpi span{font-size:13px;font-weight:800;color:var(--mut)}
+.lb{list-style:none;margin:10px 0 0;padding:0}.lb li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:2px solid var(--soft)}.lb li:last-child{border:0}
+.rk{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:'Lilita One';border:2px solid var(--line)}
+.rk.r1{background:var(--hot);color:#111;border-color:#111}.rk.r2{background:var(--sky);color:#111;border-color:#111}.rk.r3{background:var(--ink);color:var(--bg)}
+.lb .n{flex:1;font-weight:800}.lb .v{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.seg.sm button{min-height:40px;font-size:14px}
+.feed{list-style:none;margin:10px 0 0;padding:0}.feed li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:2px solid var(--soft)}.feed li:last-child{border:0}
+.feed .t{flex:1}.feed small{display:block;color:var(--mut);font-size:13px}
+.qa{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+[hidden]{display:none!important}
+@media(max-width:600px){.acct span.nm{display:none}.acct{padding:4px}.logo{width:54px;height:54px}header{padding-bottom:14px}
+nav{position:fixed;left:0;right:0;bottom:0;margin:0;max-width:none;gap:0;z-index:5;background:#111;border-top:3px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;flex-direction:column;gap:2px;border:0;border-radius:12px;background:none;color:#bbb;font-size:13px;padding:6px 4px;min-height:56px;justify-content:center}
+nav svg{width:24px;height:24px}
+nav button[aria-selected=true]{background:#2a2a2a;color:#FFC21A;margin:0;padding-bottom:6px}
+main{padding-bottom:110px}.chat{height:calc(100vh - 250px);min-height:320px}}
+@media(prefers-reduced-motion:reduce){.item{rotate:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="logo"><img src="logo.svg" alt="Hoods logo"></div>
+    <div>
+      <h1>HOODS</h1>
+      <p class="sub">The Hoods Company stash</p>
+    </div>
+    <button class="acct" id="acctBtn" type="button" aria-label="My account" aria-selected="false"><span id="acctAv"></span><span class="nm" id="acctNm">Account</span></button>
+  </div>
+  <nav role="tablist">
+    <button role="tab" id="tHome" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span>Home</span></button>
+    <button role="tab" id="tStash" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z M3 7l9 4 9-4 M12 11v10"/></svg><span>Stash</span></button>
+    <button role="tab" id="tMoney" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v12H3z M3 7l3-3h12l3 3 M16 13h2"/></svg><span>Money</span></button>
+    <button role="tab" id="tChat" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Chat</span></button>
+    <button role="tab" id="tBoss" aria-selected="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18 M4 18l-1-10 5 4 4-7 4 7 5-4-1 10"/></svg><span>Boss</span></button>
+  </nav>
+</header>
+
+<main>
+  <div class="note" id="status" hidden></div>
+
+  <section id="vHome">
+    <h2 class="hi" id="hi">Hey!</h2>
+    <div class="bal">
+      <p>Hoods has</p><b id="hBal">...</b>
+      <p id="hGoalT" style="color:#ccc"></p>
+      <div class="goal" role="progressbar" aria-label="Payday goal" id="hGoalBar"><i id="hGoal" style="width:0"></i></div>
+    </div>
+    <div class="kpis">
+      <button class="kpi" type="button" data-go="stash"><b id="kItems">0</b><span>items in stash</span></button>
+      <button class="kpi" type="button" data-go="stash"><b id="kNeed">0</b><span>need a price</span></button>
+      <button class="kpi" type="button" data-go="money"><b id="kSold">0</b><span>sold this week</span></button>
+    </div>
+    <div class="qa"><button class="btn go" type="button" id="hAdd">+ Add item</button><button class="btn" type="button" data-go="chat">Open chat</button></div>
+    <div class="hgrid">
+      <div class="card">
+        <h2>Leaderboard</h2>
+        <div class="seg sm" id="lbMode" role="group" aria-label="Leaderboard" style="margin-top:8px">
+          <button type="button" data-v="money" aria-pressed="true">Money made</button><button type="button" data-v="sold" aria-pressed="false">Items sold</button><button type="button" data-v="added" aria-pressed="false">Items added</button>
+        </div>
+        <ol class="lb" id="lb"></ol>
+      </div>
+      <div class="card">
+        <h2>What's new</h2>
+        <ul class="feed" id="feed"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="vStash" hidden>
+    <div class="bar">
+      <button class="btn go" id="addBtn">+ Add item</button>
+      <button class="chip need" id="needBtn" type="button" aria-pressed="false" hidden>Needs a price</button>
+      <input class="search" id="q" type="search" placeholder="Search the stash" aria-label="Search the stash">
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden><h2>Nothing in the stash yet</h2><p>Bought or found a toy? Tap <b>+ Add item</b> and it becomes Hoods property.</p></div>
+  </section>
+
+  <section id="vMoney" hidden>
+    <div class="bal"><p>Hoods has</p><b id="bal">...</b><p class="opt" id="balSub" style="color:#ccc"></p></div>
+    <div class="mgrid" id="mAdmin" hidden>
+      <form class="card" id="mvF">
+        <h2>Money in or out</h2>
+        <label for="mvAmt">Amount</label><input id="mvAmt" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00">
+        <label for="mvNote">What for?</label><input id="mvNote" maxlength="80" placeholder="e.g. Bought 3 slimes">
+        <div class="acts" style="justify-content:flex-start"><button class="btn go" data-dir="1">+ Money in</button><button class="btn" data-dir="-1">− Money out</button></div>
+        <p class="ok" id="mvOk"></p>
+      </form>
+      <form class="card" id="payF">
+        <h2>Pay the team</h2>
+        <label for="payAmt">Each person gets</label><input id="payAmt" type="number" inputmode="decimal" min="0" step="0.01" value="2">
+        <p id="payCalc" style="font-weight:800"></p>
+        <div class="acts" style="justify-content:flex-start"><button class="btn go" id="payBtn">Pay everyone</button></div>
+        <p class="ok" id="payOk"></p>
+      </form>
+    </div>
+    <h2 style="margin:22px 0 10px;font-size:26px">History</h2>
+    <ul class="hist" id="hist"></ul>
+  </section>
+
+  <section id="vChat" hidden>
+    <div class="chat">
+      <div class="msgs" id="msgs"><p class="opt" id="chatEmpty">No messages yet. Say hi to the team!</p></div>
+      <form class="send" id="sendF">
+        <input id="msgIn" maxlength="500" placeholder="Message the Hoods team" aria-label="Message" autocomplete="off">
+        <button class="btn go" id="sendB">Send</button>
+      </form>
+    </div>
+  </section>
+  <section id="vSet" hidden>
+    <h2 class="hi">My account</h2>
+    <div class="set">
+      <div class="card">
+        <h2>You are <span id="whoName">...</span></h2>
+        <p class="opt">Your name goes on every item you add and every chat message you send.</p>
+        <div class="me-card">
+          <span id="myAv"></span>
+          <div class="row">
+            <label class="btn filebtn" style="margin:0">Change photo<input type="file" id="pfpIn" accept="image/*" aria-label="Change profile photo"></label>
+            <button class="btn" id="pfpRm" type="button" hidden>Remove photo</button>
+          </div>
+        </div>
+        <p class="ok" id="pfpOk"></p>
+        <form id="myCodeF" style="margin-top:6px">
+          <label for="oldCode" style="margin-top:6px">Change my code</label>
+          <div class="row"><input id="oldCode" placeholder="Current code" autocomplete="off" spellcheck="false" aria-label="Current code"><input id="newCode" placeholder="New code" maxlength="16" autocomplete="off" spellcheck="false" aria-label="New code"><button class="btn go">Change</button></div>
+          <p class="ok" id="myCodeOk">New code: at least 4 letters or numbers.</p>
+        </form>
+        <button class="btn" id="logout" type="button" style="margin-top:8px">Not you? Switch person</button>
+      </div>
+      <div class="card">
+        <h2>Look</h2>
+        <div class="seg" id="theme" role="group" aria-label="Theme" style="margin-top:10px">
+          <button type="button" data-v="">Auto</button><button type="button" data-v="light">Light</button><button type="button" data-v="dark">Dark</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Sounds</h2>
+        <label class="sw" for="snd">Beep when a new chat message comes in <input type="checkbox" id="snd"></label>
+        <p class="opt">Works while the app is open on your screen.</p>
+      </div>
+    </div>
+  </section>
+  <section id="vBoss" hidden>
+    <div class="set">
+      <div class="card" id="boss" hidden>
+        <h2>Boss tools</h2>
+        <p class="opt">Only admins can see this tab.</p>
+        <label for="curIn">Money sign</label>
+        <form class="row" id="curF"><input id="curIn" maxlength="3" placeholder="$" aria-label="Money sign"><button class="btn go">Save</button></form>
+        <p class="ok" id="curOk"></p>
+        <label for="mulIn">Selling price formula</label>
+        <form class="row" id="fxF"><span style="font-weight:800">price ×</span><input id="mulIn" type="number" step="0.01" min="0" style="flex:0 1 90px" aria-label="Multiply by"><span style="font-weight:800">+</span><input id="addIn" type="number" step="0.01" min="0" style="flex:0 1 90px" aria-label="Then add"><button class="btn go">Save</button></form>
+        <p class="ok" id="fxOk"></p>
+        <label>Employee codes</label>
+        <p class="opt" style="margin:0">Give each person their code. You can see codes people pick for themselves too. Tap New code if someone forgets theirs.</p>
+        <table class="codes"><tbody id="codeRows"></tbody></table>
+        <form class="row" id="empF" style="margin-top:10px"><input id="empIn" maxlength="20" placeholder="New employee name" aria-label="New employee name"><button class="btn go">Add</button></form>
+        <p class="ok" id="codeOk"></p>
+        <label>Chat</label>
+        <button class="btn warn" id="clrChat" type="button">Clear all chat messages</button>
+        <p class="ok" id="clrOk"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="lock" id="lock">
+  <form id="lockF">
+    <img src="logo.svg" alt="Hoods logo">
+    <h2>Who's there?</h2>
+    <p id="lockMsg">Loading the Hoods stash...</p>
+    <input id="codeIn" maxlength="16" placeholder="e.g. name18" aria-label="Your code" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <button class="btn go" id="codeGo">Let me in</button>
+    <p class="err" id="lockErr"></p>
+  </form>
+</div>
+
+<div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+  <form class="sheet" id="addF">
+    <h2 id="dlgT">Add an item</h2>
+    <label for="fName">Item name</label>
+    <input id="fName" maxlength="80" placeholder="e.g. Glow-in-the-dark slime" required>
+    <label for="fPrice">Price</label>
+    <div class="pr">
+      <div class="money"><span id="curSign">$</span><input id="fPrice" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00"></div>
+      <button type="button" class="chip" id="fDunno" aria-pressed="false">Don't know</button>
+    </div>
+    <p class="opt" id="fSell" style="margin:6px 0 0"></p>
+    <label for="fDesc">Description <span class="opt">(optional)</span></label>
+    <textarea id="fDesc" maxlength="400" placeholder="Colour, size, where you found it..."></textarea>
+    <label for="fPhoto">Photo <span class="opt">(optional)</span></label>
+    <div class="pick"><img id="fPrev" alt="" hidden><input id="fPhoto" type="file" accept="image/*"></div>
+    <p class="err" id="fErr"></p>
+    <div class="acts">
+      <button type="button" class="btn" id="cancel">Cancel</button>
+      <button class="btn go" id="save">Make it Hoods property</button>
+    </div>
+  </form>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
